@@ -1,0 +1,24 @@
+name: Build D2RBinTool
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Run build script
+        working-directory: ./d2datatables
+        run: cmd /c build_24.bat
+
+      - name: Upload built exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: D2RBinTool-exe
+          path: d2datatables/**/*.exe
